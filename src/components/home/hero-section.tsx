@@ -5,10 +5,10 @@ import Link from 'next/link';
 
 export default function HeroSection() {
   return (
-    <section className="relative h-[calc(100vh-10rem)] min-h-[400px] md:min-h-[500px] lg:min-h-[600px] mb-12 -mt-8 -mx-4">
+    <section className="relative min-h-[calc(100vh-4rem)] md:min-h-[500px] lg:min-h-[600px] -mt-8 -mx-4">
       <Image
-        src="https://placehold.co/1920x1080.png?text=Dubai+Night+Lights"
-        alt="Dubai City Lights at Night"
+        src="https://placehold.co/1920x1080.png"
+        alt="Dubai Night Lights"
         fill
         style={{ objectFit: "cover" }}
         priority
