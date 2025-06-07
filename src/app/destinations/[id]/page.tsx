@@ -4,7 +4,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
 import { getDestinationById } from '@/constants'; 
 import type { Destination, Review } from '@/types';
 import ImageGallery from '@/components/destinations/image-gallery';
@@ -20,21 +19,6 @@ import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from "@/lib/utils";
-
-const MapDisplay = dynamic(() => import('@/components/destinations/map-display'), {
-  ssr: false,
-  loading: () => <MapSkeleton />,
-});
-
-function MapSkeleton() {
-  return (
-    <div className="my-6">
-      <Skeleton className="h-8 w-1/4 mb-2" /> {/* Location title */}
-      <Skeleton className="h-4 w-3/4 mb-4" /> {/* Address */}
-      <Skeleton className="h-[400px] w-full rounded-lg shadow-md border" />
-    </div>
-  );
-}
 
 export default function DestinationDetailPage() {
   const params = useParams();
@@ -171,13 +155,12 @@ export default function DestinationDetailPage() {
                  {destination.features && destination.features.length > 0 && (
                   <li className="flex items-start"><Users className="w-4 h-4 mr-2 mt-1 text-primary" /> Features: {destination.features.join(', ')}</li>
                 )}
+                 <li className="flex items-start"><Navigation className="w-4 h-4 mr-2 mt-1 text-primary" /> Location: {destination.location.address}</li>
               </ul>
             </div>
            
           </div>
           
-          <MapDisplay lat={destination.location.lat} lng={destination.location.lng} destinationName={destination.name} address={destination.location.address} />
-
           <Separator className="my-6" />
           
           <div>
@@ -249,8 +232,6 @@ function DetailPageSkeleton() {
           <Skeleton className="h-8 w-1/4 mb-2" /> {/* Details title */}
           <Skeleton className="h-4 w-full mb-1" />
           <Skeleton className="h-4 w-full mb-6" />
-
-          <MapSkeleton /> {/* Use the map skeleton here */}
           
           <Separator className="my-6" />
           <Skeleton className="h-8 w-1/3 mb-4" /> {/* Reviews title */}
