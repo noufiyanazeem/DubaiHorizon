@@ -133,7 +133,7 @@ export default function DestinationDetailPage() {
             <Button 
               asChild 
               variant="default" 
-              className="w-full bg-accent hover:bg-accent/90 text-accent-foreground shadow-md hover:shadow-lg transition-all duration-200"
+              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-md hover:shadow-lg transition-all duration-200"
             >
               <Link href="/cart" onClick={handleBookNow}>
                 <Navigation className="mr-2 h-4 w-4" />

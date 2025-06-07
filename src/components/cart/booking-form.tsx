@@ -133,7 +133,7 @@ export default function BookingForm() {
         />
         <Button 
           type="submit" 
-          className="w-full bg-accent hover:bg-accent/90 text-accent-foreground text-lg py-3 shadow-md hover:shadow-lg transition-all duration-200"
+          className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-3 shadow-md hover:shadow-lg transition-all duration-200"
         >
           Confirm Booking
         </Button>
