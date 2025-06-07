@@ -4,10 +4,10 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { getDestinationById } from '@/constants'; 
 import type { Destination, Review } from '@/types';
 import ImageGallery from '@/components/destinations/image-gallery';
-import MapDisplay from '@/components/destinations/map-display';
 import RatingDisplay from '@/components/shared/rating-display';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -20,6 +20,21 @@ import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from "@/lib/utils";
+
+const MapDisplay = dynamic(() => import('@/components/destinations/map-display'), {
+  ssr: false,
+  loading: () => <MapSkeleton />,
+});
+
+function MapSkeleton() {
+  return (
+    <div className="my-6">
+      <Skeleton className="h-8 w-1/4 mb-2" /> {/* Location title */}
+      <Skeleton className="h-4 w-3/4 mb-4" /> {/* Address */}
+      <Skeleton className="h-[400px] w-full rounded-lg shadow-md border" />
+    </div>
+  );
+}
 
 export default function DestinationDetailPage() {
   const params = useParams();
@@ -87,7 +102,7 @@ export default function DestinationDetailPage() {
     if(!isAddedToCart){
       addToCart(destination);
     }
-    toast({ title: `Proceeding to book ${destination.name}...` });
+    // Toast message will be handled by Link navigation to /cart or if item already in cart by addToCart
   };
 
 
@@ -134,8 +149,9 @@ export default function DestinationDetailPage() {
               asChild 
               variant="default" 
               className="w-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-md hover:shadow-lg transition-all duration-200"
+              onClick={handleBookNow}
             >
-              <Link href="/cart" onClick={handleBookNow}>
+              <Link href="/cart">
                 <Navigation className="mr-2 h-4 w-4" />
                 Book Now
               </Link>
@@ -234,7 +250,7 @@ function DetailPageSkeleton() {
           <Skeleton className="h-4 w-full mb-1" />
           <Skeleton className="h-4 w-full mb-6" />
 
-          <Skeleton className="h-[300px] w-full rounded-lg mb-6" /> {/* Map placeholder */}
+          <MapSkeleton /> {/* Use the map skeleton here */}
           
           <Separator className="my-6" />
           <Skeleton className="h-8 w-1/3 mb-4" /> {/* Reviews title */}
