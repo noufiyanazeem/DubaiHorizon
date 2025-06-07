@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -65,6 +66,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-4">
         <div className="flex items-center">
+          {/* Conditionally render MobileNav based on isMobile and mounted state */}
           {isMobile && mounted && <MobileNav />}
           <Link href="/" className="flex items-center space-x-2 ml-2 md:ml-0">
             <Compass className="h-7 w-7 text-primary" />
@@ -78,6 +80,7 @@ export default function Header() {
           <Link href="/wishlist" aria-label="Wishlist">
             <Button variant="ghost" size="icon" className="relative">
               <Heart className="h-5 w-5" />
+              {/* Conditionally render badge based on mounted state and item count */}
               {mounted && wishlistItems.length > 0 && (
                 <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-xs text-accent-foreground">
                   {wishlistItems.length}
@@ -88,6 +91,7 @@ export default function Header() {
           <Link href="/cart" aria-label="Cart">
             <Button variant="ghost" size="icon" className="relative">
               <ShoppingCart className="h-5 w-5" />
+              {/* Conditionally render badge based on mounted state and item count */}
               {mounted && cartTotalItems > 0 && (
                 <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-xs text-accent-foreground">
                   {cartTotalItems}
