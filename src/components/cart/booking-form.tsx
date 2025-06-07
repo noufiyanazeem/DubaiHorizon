@@ -1,3 +1,4 @@
+
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -130,7 +131,10 @@ export default function BookingForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground text-lg py-3">
+        <Button 
+          type="submit" 
+          className="w-full bg-accent hover:bg-accent/90 text-accent-foreground text-lg py-3 shadow-md hover:shadow-lg transition-all duration-200"
+        >
           Confirm Booking
         </Button>
       </form>

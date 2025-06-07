@@ -97,9 +97,8 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
         <div className="flex justify-between items-center w-full">
           <Button
             asChild
-            size="sm"
-            variant="default"
-            className="bg-accent hover:bg-accent/90 text-accent-foreground"
+            variant="default" // Use default variant for consistent styling base
+            className="bg-accent hover:bg-accent/90 text-accent-foreground shadow-md hover:shadow-lg transition-all duration-200"
             onClick={handleBookNowOnCard}
           >
             <Link href="/cart">
@@ -108,7 +107,7 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
             </Link>
           </Button>
           <Button
-            size="sm"
+            size="sm" // Keep add to cart slightly smaller or make it default too for consistency if preferred
             variant="outline"
             onClick={handleAddToCart}
             disabled={isAddedToCart}

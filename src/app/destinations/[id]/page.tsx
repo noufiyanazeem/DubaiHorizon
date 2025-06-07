@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
-import { getDestinationById } from '@/constants'; // MOCK_DESTINATIONS is not used directly here
+import { getDestinationById } from '@/constants'; 
 import type { Destination, Review } from '@/types';
 import ImageGallery from '@/components/destinations/image-gallery';
 import MapDisplay from '@/components/destinations/map-display';
@@ -87,8 +87,6 @@ export default function DestinationDetailPage() {
     if(!isAddedToCart){
       addToCart(destination);
     }
-    // Navigate to cart page or directly to booking flow
-    // For now, toast and assume navigation handled by Link or router.push
     toast({ title: `Proceeding to book ${destination.name}...` });
   };
 
@@ -120,22 +118,25 @@ export default function DestinationDetailPage() {
                 ))}
               </div>
             </div>
-            {/* Price display removed from here */}
           </div>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             <Button variant={isWishlisted ? "secondary" : "outline"} onClick={handleWishlistToggle} className="w-full">
-              <Heart className={cn("mr-2 h-5 w-5", isWishlisted && "fill-red-500 text-red-500")} />
+              <Heart className={cn("mr-2 h-4 w-4", isWishlisted && "fill-red-500 text-red-500")} />
               {isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
             </Button>
             <Button onClick={handleAddToCart} disabled={isAddedToCart} className="w-full">
-              <ShoppingCart className="mr-2 h-5 w-5" />
+              <ShoppingCart className="mr-2 h-4 w-4" />
                {isAddedToCart ? 'In Cart' : 'Add to Cart'}
             </Button>
-            <Button asChild variant="default" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+            <Button 
+              asChild 
+              variant="default" 
+              className="w-full bg-accent hover:bg-accent/90 text-accent-foreground shadow-md hover:shadow-lg transition-all duration-200"
+            >
               <Link href="/cart" onClick={handleBookNow}>
-                <Navigation className="mr-2 h-5 w-5" />
+                <Navigation className="mr-2 h-4 w-4" />
                 Book Now
               </Link>
             </Button>
@@ -215,7 +216,6 @@ function DetailPageSkeleton() {
                 <Skeleton className="h-6 w-24 rounded-full" />
               </div>
             </div>
-            {/* Price Skeleton removed */}
           </div>
         </CardHeader>
         <CardContent>
