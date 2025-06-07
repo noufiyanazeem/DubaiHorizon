@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useCart } from '@/contexts/cart-context';
@@ -46,13 +47,14 @@ export default function CartPage() {
         <div className="lg:col-span-2 space-y-6">
           {cartItems.map((item: CartItem) => (
             <Card key={item.id} className="flex flex-col sm:flex-row overflow-hidden shadow-sm">
-              <div className="relative w-full sm:w-1/3 h-48 sm:h-auto">
+              <div className="relative w-full sm:w-1/3 h-48 sm:h-auto aspect-[4/3] sm:aspect-auto"> {/* Ensure aspect ratio or define height for parent */}
                 <Image
                   src={item.images[0]}
                   alt={item.name}
-                  layout="fill"
-                  objectFit="cover"
+                  fill
+                  style={{ objectFit: "cover" }}
                   data-ai-hint={`${item.type.join(' ')} attraction`}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 25vw"
                 />
               </div>
               <div className="flex-1 p-4 flex flex-col justify-between">

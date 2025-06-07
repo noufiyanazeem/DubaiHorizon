@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -8,8 +9,8 @@ export default function HeroSection() {
       <Image
         src="https://placehold.co/1920x1080.png?text=Dubai+Skyline"
         alt="Dubai Skyline"
-        layout="fill"
-        objectFit="cover"
+        fill
+        style={{ objectFit: "cover" }}
         priority
         className="brightness-75"
         data-ai-hint="Dubai skyline cityscape"

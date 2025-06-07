@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { Destination } from '@/types';
@@ -18,7 +19,6 @@ const WISHLIST_STORAGE_KEY = 'dubaiDreamscapesWishlist';
 
 export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [wishlistItems, setWishlistItems] = useState<Destination[]>([]);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -31,15 +31,14 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           localStorage.removeItem(WISHLIST_STORAGE_KEY); // Clear corrupted data
         }
       }
-      setIsLoaded(true);
     }
-  }, []);
+  }, []); // Runs once on client mount
 
   useEffect(() => {
-    if (isLoaded && typeof window !== 'undefined') {
+    if (typeof window !== 'undefined') {
       localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlistItems));
     }
-  }, [wishlistItems, isLoaded]);
+  }, [wishlistItems]);
 
 
   const addToWishlist = useCallback((item: Destination) => {
@@ -63,12 +62,6 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setWishlistItems([]);
   }, []);
   
-  if (!isLoaded && typeof window !== 'undefined') {
-    // Prevent rendering children until wishlist is loaded from localStorage to avoid hydration mismatch
-    return null; 
-  }
-
-
   return (
     <WishlistContext.Provider value={{ wishlistItems, addToWishlist, removeFromWishlist, isInWishlist, clearWishlist }}>
       {children}

@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { Destination } from '@/types';
@@ -25,9 +26,9 @@ const CART_STORAGE_KEY = 'dubaiDreamscapesCart';
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
+    // This effect runs only on the client.
     if (typeof window !== 'undefined') {
       const storedCart = localStorage.getItem(CART_STORAGE_KEY);
       if (storedCart) {
@@ -38,15 +39,15 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           localStorage.removeItem(CART_STORAGE_KEY);
         }
       }
-      setIsLoaded(true);
     }
-  }, []);
+  }, []); // Empty dependency array, runs once on client mount
 
   useEffect(() => {
-    if (isLoaded && typeof window !== 'undefined') {
+    // This effect runs only on the client after cartItems changes.
+    if (typeof window !== 'undefined') {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
     }
-  }, [cartItems, isLoaded]);
+  }, [cartItems]);
 
   const addToCart = useCallback((item: Destination, quantity: number = 1) => {
     setCartItems((prevItems) => {
@@ -89,10 +90,6 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const isInCart = useCallback((itemId: string) => {
     return cartItems.some(item => item.id === itemId);
   }, [cartItems]);
-
-  if (!isLoaded && typeof window !== 'undefined') {
-    return null; // Avoid hydration mismatch by not rendering until loaded
-  }
 
   return (
     <CartContext.Provider value={{ cartItems, addToCart, removeFromCart, updateQuantity, clearCart, totalItems, totalCost, isInCart }}>

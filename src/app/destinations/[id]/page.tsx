@@ -1,9 +1,10 @@
+
 "use client";
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
-import { getDestinationById, MOCK_DESTINATIONS } from '@/constants';
+import { getDestinationById } from '@/constants'; // MOCK_DESTINATIONS is not used directly here
 import type { Destination, Review } from '@/types';
 import ImageGallery from '@/components/destinations/image-gallery';
 import MapDisplay from '@/components/destinations/map-display';
@@ -18,6 +19,7 @@ import { useCart } from '@/contexts/cart-context';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
+import { cn } from "@/lib/utils"; // Added missing import
 
 export default function DestinationDetailPage() {
   const params = useParams();
@@ -253,4 +255,3 @@ function DetailPageSkeleton() {
     </div>
   );
 }
-

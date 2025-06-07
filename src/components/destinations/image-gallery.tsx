@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -40,10 +41,11 @@ export default function ImageGallery({ images, altText }: ImageGalleryProps) {
           <Image
             src={selectedImage}
             alt={`${altText} - main view`}
-            layout="fill"
-            objectFit="cover"
+            fill
+            style={{ objectFit: "cover" }}
             className="transition-opacity duration-300 ease-in-out"
             data-ai-hint="travel destination"
+            priority={currentIndex === 0} // Prioritize first image
           />
            {images.length > 1 && (
             <>
@@ -77,18 +79,18 @@ export default function ImageGallery({ images, altText }: ImageGalleryProps) {
                 setCurrentIndex(index);
               }}
               className={cn(
-                'overflow-hidden rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 aspect-square',
+                'overflow-hidden rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 aspect-square relative', // Added relative for Image fill
                 image === selectedImage && 'ring-2 ring-primary ring-offset-2'
               )}
             >
               <Image
                 src={image}
                 alt={`${altText} - thumbnail ${index + 1}`}
-                width={100}
-                height={100}
-                objectFit="cover"
-                className="w-full h-full transition-transform hover:scale-105"
+                fill // Use fill for thumbnails in aspect-square container
+                style={{ objectFit: "cover" }}
+                className="transition-transform hover:scale-105"
                 data-ai-hint="travel thumbnail"
+                sizes="(max-width: 640px) 33vw, (max-width: 768px) 25vw, 20vw" // Provide sizes for responsive images
               />
             </button>
           ))}
