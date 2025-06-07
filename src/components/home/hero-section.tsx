@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[calc(100vh-4rem)] md:min-h-[500px] lg:min-h-[600px] -mt-8 -mx-4">
+    <section className="relative w-screen left-1/2 -translate-x-1/2 min-h-[calc(100vh-4rem)] md:min-h-[500px] lg:min-h-[600px] -mt-8">
       <Image
         src="https://placehold.co/1920x1080.png"
         alt="Dubai Night Lights"
