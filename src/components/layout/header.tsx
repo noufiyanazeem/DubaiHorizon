@@ -67,10 +67,10 @@ export default function Header() {
       <div className="container flex h-16 items-center justify-between px-4">
         <div className="flex items-center">
           {/* Conditionally render MobileNav based on isMobile and mounted state */}
-          {isMobile && mounted && <MobileNav />}
+          {mounted && isMobile && <MobileNav />}
           <Link href="/" className="flex items-center space-x-2 ml-2 md:ml-0">
             <Compass className="h-7 w-7 text-primary" />
-            <span className="font-headline text-2xl font-bold text-primary">Dubai Dreamscapes</span>
+            <span className="font-headline text-2xl font-bold text-primary">Dubai Horizon</span>
           </Link>
         </div>
 

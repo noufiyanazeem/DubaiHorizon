@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <h3 className="text-lg font-headline font-semibold text-primary mb-2">Dubai Dreamscapes</h3>
+            <h3 className="text-lg font-headline font-semibold text-primary mb-2">Dubai Horizon</h3>
             <p className="text-sm text-muted-foreground">
               Your ultimate guide to exploring the wonders of Dubai.
             </p>
@@ -29,12 +29,12 @@ export default function Footer() {
               <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="text-muted-foreground hover:text-primary"><Twitter size={20} /></a>
               <a href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="text-muted-foreground hover:text-primary"><Youtube size={20} /></a>
             </div>
-            <p className="text-sm text-muted-foreground">Email: info@dubaidreamscapes.com</p>
+            <p className="text-sm text-muted-foreground">Email: info@dubaihorizon.com</p>
             <p className="text-sm text-muted-foreground">Phone: +971 4 123 4567</p>
           </div>
         </div>
         <div className="mt-8 border-t border-border pt-4 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Dubai Dreamscapes. All rights reserved.
+          © {new Date().getFullYear()} Dubai Horizon. All rights reserved.
         </div>
       </div>
     </footer>

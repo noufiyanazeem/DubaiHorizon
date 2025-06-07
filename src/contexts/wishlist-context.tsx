@@ -15,7 +15,7 @@ interface WishlistContextType {
 
 const WishlistContext = createContext<WishlistContextType | undefined>(undefined);
 
-const WISHLIST_STORAGE_KEY = 'dubaiDreamscapesWishlist';
+const WISHLIST_STORAGE_KEY = 'dubaiHorizonWishlist';
 
 export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [wishlistItems, setWishlistItems] = useState<Destination[]>([]);

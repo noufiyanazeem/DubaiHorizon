@@ -17,7 +17,7 @@ export default function HeroSection() {
       />
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center bg-black/40 p-4">
         <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 shadow-lg">
-          Discover Dubai Dreamscapes
+          Discover Dubai Horizon
         </h1>
         <p className="text-lg sm:text-xl md:text-2xl text-white/90 mb-8 max-w-2xl shadow-md">
           Explore iconic landmarks, thrilling adventures, and luxurious experiences in the city of dreams.
@@ -31,4 +31,3 @@ export default function HeroSection() {
     </section>
   );
 }
-

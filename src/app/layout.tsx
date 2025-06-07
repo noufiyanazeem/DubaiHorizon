@@ -6,7 +6,7 @@ import Footer from '@/components/layout/footer';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Dubai Dreamscapes',
+  title: 'Dubai Horizon',
   description: 'Discover top destinations and experiences in Dubai.',
 };
 
