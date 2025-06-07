@@ -19,7 +19,7 @@ import { useCart } from '@/contexts/cart-context';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
-import { cn } from "@/lib/utils"; // Added missing import
+import { cn } from "@/lib/utils";
 
 export default function DestinationDetailPage() {
   const params = useParams();
@@ -120,10 +120,7 @@ export default function DestinationDetailPage() {
                 ))}
               </div>
             </div>
-            <div className="text-3xl font-bold text-primary mt-4 md:mt-0">
-              {destination.price > 0 ? `${destination.currency} ${destination.price}` : 'Free Entry'}
-              {destination.price > 0 && <span className="text-sm text-muted-foreground ml-1">/ person</span>}
-            </div>
+            {/* Price display removed from here */}
           </div>
         </CardHeader>
         <CardContent>
@@ -132,9 +129,9 @@ export default function DestinationDetailPage() {
               <Heart className={cn("mr-2 h-5 w-5", isWishlisted && "fill-red-500 text-red-500")} />
               {isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
             </Button>
-            <Button onClick={handleAddToCart} disabled={isAddedToCart && destination.price > 0} className="w-full">
+            <Button onClick={handleAddToCart} disabled={isAddedToCart} className="w-full">
               <ShoppingCart className="mr-2 h-5 w-5" />
-               {isAddedToCart && destination.price > 0 ? 'Added to Cart' : 'Add to Cart'}
+               {isAddedToCart ? 'In Cart' : 'Add to Cart'}
             </Button>
             <Button asChild variant="default" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
               <Link href="/cart" onClick={handleBookNow}>
@@ -218,7 +215,7 @@ function DetailPageSkeleton() {
                 <Skeleton className="h-6 w-24 rounded-full" />
               </div>
             </div>
-            <Skeleton className="h-10 w-1/4 mt-4 md:mt-0" /> {/* Price */}
+            {/* Price Skeleton removed */}
           </div>
         </CardHeader>
         <CardContent>

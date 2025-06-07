@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -82,18 +83,17 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
       </Link>
       <CardFooter className="p-4 pt-0 border-t mt-auto">
         <div className="flex justify-between items-center w-full">
-          <p className="text-lg font-semibold text-primary">
-            {destination.price > 0 ? `${destination.currency} ${destination.price}` : 'Free Entry'}
-          </p>
+          {/* Price display removed from here */}
+          <span className="text-sm text-muted-foreground">Details available</span> {/* Placeholder or remove if not needed */}
           <Button
             size="sm"
             variant="outline"
             onClick={handleAddToCart}
-            disabled={isAddedToCart && destination.price > 0}
-            className={isAddedToCart && destination.price > 0 ? "bg-green-100 text-green-700" : ""}
+            disabled={isAddedToCart}
+            className={isAddedToCart ? "bg-green-100 text-green-700" : ""}
           >
             <ShoppingCart className="mr-2 h-4 w-4" />
-            {isAddedToCart && destination.price > 0 ? 'Added' : 'Add to Cart'}
+            {isAddedToCart ? 'In Cart' : 'Add to Cart'}
           </Button>
         </div>
       </CardFooter>
