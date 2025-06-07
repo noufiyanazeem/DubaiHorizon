@@ -17,9 +17,9 @@ export const MOCK_DESTINATIONS: Destination[] = [
     description:
       'Experience Dubai from the clouds at the Burj Khalifa, the world\'s tallest building. The observation decks on levels 124, 125, and 148 offer unparalleled panoramic views of the city, desert, and ocean. A must-visit for any traveler to Dubai.',
     images: [
-      'https://placehold.co/800x600.png?text=Burj+Khalifa+View',
-      'https://placehold.co/600x400.png?text=Observation+Deck',
-      'https://placehold.co/600x400.png?text=City+Skyline',
+      'https://placehold.co/800x600.png?text=Burj+Khalifa', // Simpler text for better AI hint generation
+      'https://placehold.co/600x400.png?text=City+View',
+      'https://placehold.co/600x400.png?text=Dubai+Skyline',
     ],
     type: ['luxury', 'cultural', 'adventure'],
     price: 159,
@@ -41,9 +41,9 @@ export const MOCK_DESTINATIONS: Destination[] = [
     description:
       'Embark on an unforgettable adventure into the Arabian desert. Enjoy exhilarating dune bashing in a 4x4 vehicle, try camel riding, sandboarding, and witness a stunning desert sunset. The experience culminates with a traditional Bedouin camp featuring a BBQ dinner, henna painting, and cultural performances.',
     images: [
-      'https://placehold.co/800x600.png?text=Desert+Safari',
-      'https://placehold.co/600x400.png?text=Dune+Bashing',
-      'https://placehold.co/600x400.png?text=Bedouin+Camp',
+      'https://placehold.co/800x600.png?text=Desert+Adventure',
+      'https://placehold.co/600x400.png?text=Dunes+Sunset',
+      'https://placehold.co/600x400.png?text=Cultural+Camp',
     ],
     type: ['adventure', 'desert', 'cultural', 'family'],
     price: 250,
@@ -65,12 +65,12 @@ export const MOCK_DESTINATIONS: Destination[] = [
     description:
       'Visit The Dubai Mall, one of the world\'s largest shopping centers, offering an unparalleled retail mix combined with world-class dining, entertainment, and leisure attractions. Don\'t miss the captivating Dubai Fountain show, a choreographed water and light spectacle on Burj Khalifa Lake.',
     images: [
-      'https://placehold.co/800x600.png?text=Dubai+Mall',
-      'https://placehold.co/600x400.png?text=Dubai+Fountain',
-      'https://placehold.co/600x400.png?text=Shopping+Interior',
+      'https://placehold.co/800x600.png?text=Luxury+Mall',
+      'https://placehold.co/600x400.png?text=Water+Fountain',
+      'https://placehold.co/600x400.png?text=Retail+Interior',
     ],
     type: ['luxury', 'family', 'relaxation'],
-    price: 0, // Entry to mall and fountain show is free, activities priced individually
+    price: 0, 
     currency: 'AED',
     rating: 4.6,
     reviews: [
@@ -89,9 +89,9 @@ export const MOCK_DESTINATIONS: Destination[] = [
     description:
       'Relax and unwind at Jumeirah Beach, one of Dubai\'s most popular public beaches. Enjoy the soft white sands, clear turquoise waters, and stunning views of the iconic Burj Al Arab. Perfect for sunbathing, swimming, or a leisurely stroll along the shore.',
     images: [
-      'https://placehold.co/800x600.png?text=Jumeirah+Beach',
-      'https://placehold.co/600x400.png?text=Burj+Al+Arab+View',
-      'https://placehold.co/600x400.png?text=Beach+Relaxation',
+      'https://placehold.co/800x600.png?text=Sandy+Beach',
+      'https://placehold.co/600x400.png?text=Iconic+Hotel', // Hint for Burj Al Arab
+      'https://placehold.co/600x400.png?text=Coastal+Relaxation',
     ],
     type: ['relaxation', 'family'],
     price: 0,
@@ -113,12 +113,12 @@ export const MOCK_DESTINATIONS: Destination[] = [
     description:
       'Step back in time at Al Fahidi Historical Neighbourhood, also known as Al Bastakiya. Wander through narrow alleyways, admire traditional windtower houses, visit museums, art galleries, and enjoy a traditional Abra (water taxi) ride across Dubai Creek. This area offers a glimpse into Dubai\'s rich heritage.',
     images: [
-      'https://placehold.co/800x600.png?text=Al+Fahidi',
-      'https://placehold.co/600x400.png?text=Old+Dubai+Architecture',
-      'https://placehold.co/600x400.png?text=Dubai+Creek+Abra',
+      'https://placehold.co/800x600.png?text=Historic+District',
+      'https://placehold.co/600x400.png?text=Traditional+Architecture',
+      'https://placehold.co/600x400.png?text=Old+Town+Boat', // Hint for Abra
     ],
     type: ['cultural', 'adventure'],
-    price: 5, // Abra ride cost
+    price: 5, 
     currency: 'AED',
     rating: 4.7,
     reviews: [

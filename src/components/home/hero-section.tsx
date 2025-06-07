@@ -7,15 +7,15 @@ export default function HeroSection() {
   return (
     <section className="relative h-[calc(100vh-10rem)] min-h-[400px] md:min-h-[500px] lg:min-h-[600px] mb-12 -mt-8 -mx-4">
       <Image
-        src="https://placehold.co/1920x1080.png?text=Dubai+Skyline"
-        alt="Dubai Skyline"
+        src="https://placehold.co/1920x1080.png?text=Modern+Dubai+View"
+        alt="Modern Dubai View"
         fill
         style={{ objectFit: "cover" }}
         priority
         className="brightness-75"
-        data-ai-hint="Dubai skyline cityscape"
+        data-ai-hint="modern architecture"
       />
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center bg-black/30 p-4">
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center bg-black/40 p-4">
         <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 shadow-lg">
           Discover Dubai Dreamscapes
         </h1>
