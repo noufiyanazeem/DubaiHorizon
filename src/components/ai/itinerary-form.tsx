@@ -1,3 +1,4 @@
+
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -32,7 +33,15 @@ const budgetOptions = [
 
 const itineraryFormSchema = z.object({
   interests: z.string().min(3, { message: "Please describe your interests (e.g., adventure, luxury, cultural)." }),
-  duration: z.string().regex(/^\d+$/, "Duration must be a number.").transform(Number).pipe(z.number().min(1, "Duration must be at least 1 day.").max(30, "Duration cannot exceed 30 days.")),
+  duration: z.string()
+    .min(1, { message: "Trip duration is required."})
+    .regex(/^\d+$/, { message: "Duration must be a whole number of days."})
+    .transform(Number)
+    .pipe(z.number()
+      .int({ message: "Duration must be a whole number of days." })
+      .min(1, { message: "Trip duration must be at least 1 day." })
+      .max(30, { message: "Trip duration cannot exceed 30 days." })
+    ),
   budget: z.enum(["low", "medium", "high"], { required_error: "Please select your budget." }),
 });
 
@@ -42,7 +51,7 @@ export default function ItineraryForm({ onSubmit, isLoading }: ItineraryFormProp
     resolver: zodResolver(itineraryFormSchema),
     defaultValues: {
       interests: "",
-      duration: 3,
+      duration: "3", // Default duration as string
       budget: "medium",
     },
   });
@@ -50,7 +59,7 @@ export default function ItineraryForm({ onSubmit, isLoading }: ItineraryFormProp
   const handleFormSubmit = (values: z.infer<typeof itineraryFormSchema>) => {
     const apiInput: AiItinerarySuggestionsInput = {
       ...values,
-      duration: String(values.duration), // Convert duration back to string for AI function
+      duration: String(values.duration), // Convert duration back to string for AI function (values.duration is number here)
     };
     onSubmit(apiInput);
   };
@@ -86,7 +95,8 @@ export default function ItineraryForm({ onSubmit, isLoading }: ItineraryFormProp
               <FormItem>
                 <FormLabel>Trip Duration (days)</FormLabel>
                 <FormControl>
-                  <Input type="number" placeholder="e.g., 3" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || '')} />
+                  {/* Pass e.target.value (string) to field.onChange */}
+                  <Input type="number" placeholder="e.g., 3" {...field} onChange={e => field.onChange(e.target.value)} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
