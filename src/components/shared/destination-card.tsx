@@ -6,7 +6,7 @@ import Link from 'next/link';
 import type { Destination } from '@/types';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Heart, ShoppingCart, Star } from 'lucide-react';
+import { Heart, ShoppingCart, Star, Navigation } from 'lucide-react';
 import { useWishlist } from '@/contexts/wishlist-context';
 import { useCart } from '@/contexts/cart-context';
 import { useToast } from '@/hooks/use-toast';
@@ -43,6 +43,18 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
     } else {
       toast({ title: `${destination.name} is already in cart.`, variant: "default" });
     }
+  };
+
+  const handleBookNowOnCard = () => {
+    if (!isAddedToCart) {
+      addToCart(destination);
+      toast({
+        title: `${destination.name} added to cart!`,
+        description: "Proceeding to booking.",
+      });
+    }
+    // Navigation will be handled by the Link href="/cart"
+    // If already in cart, clicking "Book Now" will just navigate to the cart.
   };
 
   return (
@@ -83,8 +95,18 @@ export default function DestinationCard({ destination }: DestinationCardProps) {
       </Link>
       <CardFooter className="p-4 pt-0 border-t mt-auto">
         <div className="flex justify-between items-center w-full">
-          {/* Price display removed from here */}
-          <span className="text-sm text-muted-foreground">Details available</span> {/* Placeholder or remove if not needed */}
+          <Button
+            asChild
+            size="sm"
+            variant="default"
+            className="bg-accent hover:bg-accent/90 text-accent-foreground"
+            onClick={handleBookNowOnCard}
+          >
+            <Link href="/cart">
+              <Navigation className="mr-2 h-4 w-4" />
+              Book Now
+            </Link>
+          </Button>
           <Button
             size="sm"
             variant="outline"
