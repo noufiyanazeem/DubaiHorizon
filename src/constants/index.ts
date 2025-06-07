@@ -17,7 +17,7 @@ export const MOCK_DESTINATIONS: Destination[] = [
     description:
       'Experience Dubai from the clouds at the Burj Khalifa, the world\'s tallest building. The observation decks on levels 124, 125, and 148 offer unparalleled panoramic views of the city, desert, and ocean. A must-visit for any traveler to Dubai.',
     images: [
-      'https://placehold.co/800x600.png?text=Burj+Khalifa', // Simpler text for better AI hint generation
+      '/assets/burj-khalifa.jpg', // Simpler text for better AI hint generation
       'https://placehold.co/600x400.png?text=City+View',
       'https://placehold.co/600x400.png?text=Dubai+Skyline',
     ],
@@ -41,7 +41,7 @@ export const MOCK_DESTINATIONS: Destination[] = [
     description:
       'Embark on an unforgettable adventure into the Arabian desert. Enjoy exhilarating dune bashing in a 4x4 vehicle, try camel riding, sandboarding, and witness a stunning desert sunset. The experience culminates with a traditional Bedouin camp featuring a BBQ dinner, henna painting, and cultural performances.',
     images: [
-      'https://placehold.co/800x600.png?text=Desert+Adventure',
+      '/assets/dubai-desert.jpg',
       'https://placehold.co/600x400.png?text=Dunes+Sunset',
       'https://placehold.co/600x400.png?text=Cultural+Camp',
     ],
@@ -65,8 +65,8 @@ export const MOCK_DESTINATIONS: Destination[] = [
     description:
       'Visit The Dubai Mall, one of the world\'s largest shopping centers, offering an unparalleled retail mix combined with world-class dining, entertainment, and leisure attractions. Don\'t miss the captivating Dubai Fountain show, a choreographed water and light spectacle on Burj Khalifa Lake.',
     images: [
-      'https://placehold.co/800x600.png?text=Luxury+Mall',
-      'https://placehold.co/600x400.png?text=Water+Fountain',
+      '/assets/dubai-mall.jpg',
+      '/assets/dubai-water-foundain.jpg',
       'https://placehold.co/600x400.png?text=Retail+Interior',
     ],
     type: ['luxury', 'family', 'relaxation'],
