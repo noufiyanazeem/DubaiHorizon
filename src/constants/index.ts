@@ -89,9 +89,9 @@ export const MOCK_DESTINATIONS: Destination[] = [
     description:
       'Relax and unwind at Jumeirah Beach, one of Dubai\'s most popular public beaches. Enjoy the soft white sands, clear turquoise waters, and stunning views of the iconic Burj Al Arab. Perfect for sunbathing, swimming, or a leisurely stroll along the shore.',
     images: [
-      'https://placehold.co/800x600.png?text=Sandy+Beach',
-      'https://placehold.co/600x400.png?text=Iconic+Hotel', // Hint for Burj Al Arab
-      'https://placehold.co/600x400.png?text=Coastal+Relaxation',
+      '/assets/SANDYBEACH1.jpg',
+      '/assets/SANDYBEACH2.webp', // Hint for Burj Al Arab
+      '/assets/Sandy.webp',
     ],
     type: ['relaxation', 'family'],
     price: 0,

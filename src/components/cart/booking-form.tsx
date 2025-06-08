@@ -18,9 +18,10 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { CalendarIcon, Phone, User } from "lucide-react";
+import { CalendarIcon, Phone, User, MessageSquareText } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useCart } from "@/contexts/cart-context";
+import type { CartItem } from "@/contexts/cart-context";
 
 const bookingFormSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -32,9 +33,12 @@ const bookingFormSchema = z.object({
 
 type BookingFormValues = z.infer<typeof bookingFormSchema>;
 
+// IMPORTANT: Replace this with your actual WhatsApp number (country code + number, no symbols)
+const WHATSAPP_RECIPIENT_NUMBER = "YOUR_WHATSAPP_NUMBER_HERE"; // e.g., "971501234567"
+
 export default function BookingForm() {
   const { toast } = useToast();
-  const { clearCart } = useCart();
+  const { clearCart, cartItems, totalCost } = useCart();
 
   const form = useForm<BookingFormValues>({
     resolver: zodResolver(bookingFormSchema),
@@ -45,14 +49,54 @@ export default function BookingForm() {
   });
 
   function onSubmit(data: BookingFormValues) {
-    // Simulate booking submission
-    console.log("Booking data:", data);
+    const formattedDate = format(data.travelDate, "PPP");
+    
+    let itemsSummary = "Booked Items:\n";
+    cartItems.forEach((item: CartItem) => {
+      itemsSummary += `- ${item.name} (Qty: ${item.quantity})\n`;
+    });
+    const currency = cartItems[0]?.currency || 'AED';
+
+    const message = `
+Hello Dubai Horizon, I'd like to confirm my booking:
+
+*Name:* ${data.name}
+*Phone:* ${data.phone}
+*Preferred Travel Date:* ${formattedDate}
+
+${itemsSummary}
+*Total Cost:* ${currency} ${totalCost.toFixed(2)}
+
+Please confirm my booking or let me know the next steps.
+Thank you!
+    `.trim();
+
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/${WHATSAPP_RECIPIENT_NUMBER}?text=${encodedMessage}`;
+
+    if (WHATSAPP_RECIPIENT_NUMBER === "YOUR_WHATSAPP_NUMBER_HERE") {
+        toast({
+            title: "WhatsApp Number Not Configured",
+            description: "Please ask the developer to set the WhatsApp recipient number.",
+            variant: "destructive",
+            duration: 7000,
+        });
+        console.warn("WhatsApp recipient number is not configured in BookingForm.tsx");
+        return;
+    }
+
+    // Open WhatsApp chat in a new tab
+    if (typeof window !== "undefined") {
+      window.open(whatsappUrl, '_blank');
+    }
+    
     toast({
-      title: "Booking Submitted!",
-      description: `Thank you, ${data.name}! Your booking request for ${format(data.travelDate, "PPP")} has been received. We will contact you shortly via WhatsApp at ${data.phone}.`,
+      title: "Redirecting to WhatsApp!",
+      description: `Please confirm your booking details for ${data.name} on WhatsApp.`,
       duration: 7000,
     });
-    // Clear cart after successful booking
+
+    // Clear cart and reset form
     clearCart();
     form.reset();
   }
@@ -135,9 +179,11 @@ export default function BookingForm() {
           type="submit" 
           className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-3 shadow-md hover:shadow-lg transition-all duration-200"
         >
-          Confirm Booking
+          <MessageSquareText className="mr-2 h-5 w-5" />
+          Confirm & Send via WhatsApp
         </Button>
       </form>
     </Form>
   );
 }
+
