@@ -21,9 +21,6 @@ import { format } from "date-fns";
 import { CalendarIcon, Phone, User, MessageSquareText, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useCart } from "@/contexts/cart-context";
-import { db } from "@/lib/firebase"; // Import Firestore instance
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import type { CartItem } from "@/contexts/cart-context";
 import { useState } from "react";
 
 
@@ -62,58 +59,25 @@ export default function BookingForm() {
 
     setIsSubmitting(true);
 
-    const bookingData = {
+    // Simulate processing or directly show success as Firebase is removed
+    console.log("Booking submitted:", {
       ...data,
-      travelDate: format(data.travelDate, "yyyy-MM-dd"), // Store date as string for easier querying if needed
-      items: cartItems.map((item: CartItem) => ({
-        id: item.id,
-        name: item.name,
-        quantity: item.quantity,
-        price: item.price,
-        currency: item.currency,
-      })),
+      travelDate: format(data.travelDate, "yyyy-MM-dd"),
+      items: cartItems.map(item => ({ id: item.id, name: item.name, quantity: item.quantity, price: item.price, currency: item.currency })),
       totalCost,
       currency: cartItems[0]?.currency || 'AED',
-      status: "pending", // Default status
-      createdAt: serverTimestamp(),
-    };
+    });
 
-    try {
-      // Ensure Firebase is configured
-      if (!process.env.NEXT_PUBLIC_FIREBASE_API_KEY) {
-        console.error("Firebase configuration is missing. Booking will not be saved to the database.");
-        toast({
-          title: "Configuration Error",
-          description: "Firebase is not configured. Please contact support. Your booking was not saved.",
-          variant: "destructive",
-          duration: 7000,
-        });
-        setIsSubmitting(false);
-        return;
-      }
+    // Show success toast
+    toast({
+      title: "Booking Submitted!",
+      description: `Thank you, ${data.name}. Your booking request for ${format(data.travelDate, "PPP")} has been noted. We will contact you shortly if needed.`,
+      duration: 7000,
+    });
 
-      const docRef = await addDoc(collection(db, "bookings"), bookingData);
-      console.log("Booking saved with ID: ", docRef.id);
-
-      toast({
-        title: "Booking Confirmed!",
-        description: `Thank you, ${data.name}. Your booking for ${format(data.travelDate, "PPP")} has been received. We will contact you shortly.`,
-        duration: 7000,
-      });
-
-      clearCart();
-      form.reset();
-    } catch (error) {
-      console.error("Error adding document: ", error);
-      toast({
-        title: "Booking Failed",
-        description: "There was an error saving your booking. Please try again or contact support.",
-        variant: "destructive",
-        duration: 7000,
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    clearCart();
+    form.reset();
+    setIsSubmitting(false);
   }
 
   return (
@@ -182,7 +146,7 @@ export default function BookingForm() {
                     mode="single"
                     selected={field.value}
                     onSelect={field.onChange}
-                    disabled={(date) => date < new Date(new Date().setDate(new Date().getDate() -1))} 
+                    disabled={(date) => date < new Date(new Date().setDate(new Date().getDate() -1))}
                     initialFocus
                   />
                 </PopoverContent>
@@ -191,8 +155,8 @@ export default function BookingForm() {
             </FormItem>
           )}
         />
-        <Button 
-          type="submit" 
+        <Button
+          type="submit"
           className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-3 shadow-md hover:shadow-lg transition-all duration-200"
           disabled={isSubmitting || cartItems.length === 0}
         >
